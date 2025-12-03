@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask_Sql</title>
+</head>
+<body>
+    <h1> This My First Flask & Sql Mini Project</h1>
+    <p> <a href="{{url_for('adduser')}}"> ADD NEW USER </a></p>
+    <table>
+        <tr>
+            <th> ID  </th>
+            <th> NAME </th>
+            <th> AGE  </th>
+            <th> CITY </th>
+            <th> EDIT </th>
+            <th> DELECT </th>
+        </tr>
+        {% for data in datas %}
+        <tr>
+            <td> {{data.ID}} </td>
+            <td> {{data.NAME}} </td>
+            <td> {{data.AGE}} </td>
+            <td> {{data.CITY}} </td>
+            <td><a href="{{url_for('edituser', id=data.ID)}}"> edit </a></td>
+            <td><a href="{{url_for('delete',id=data.ID)}}"> delete </a> </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
